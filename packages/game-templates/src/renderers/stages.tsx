@@ -285,16 +285,42 @@ function PhaserBoard({ projection, assetIndex }: { projection: Projection; asset
           });
           this.load.start();
         }
+        private sprites = new Map<string, { sprite: Phaser.GameObjects.Image; hp: number; x: number }>();
         update() {
           if (!this.ready) return;
           const current = currentRef.current;
-          this.children.removeAll();
           const sides = current.fighter?.sides ?? current.race?.sides ?? [];
           sides.forEach((side, index) => {
             if (!this.textures.exists(side.assetKey)) return;
-            const x = current.race ? 90 + (side.position / (current.race.trackLength || 1)) * 760 : 200 + index * 460;
-            const sprite = this.add.image(x, 78, side.assetKey);
-            sprite.setDisplaySize(current.race ? 128 : 96, current.race ? 64 : 96);
+            const x = current.race ? 90 + (side.position / (current.race.trackLength || 1)) * 760 : 300 + index * 360;
+            const hp = side.hp;
+            let entry = this.sprites.get(side.id);
+            if (!entry) {
+              // Sprites are created once and moved. Recreating them every frame allocated a new
+              // GameObject per side per frame and made hit/move tweens impossible.
+              const sprite = this.add.image(x, 96, side.assetKey);
+              sprite.setDisplaySize(current.race ? 128 : 120, current.race ? 64 : 120);
+              if (!current.race && index === 1) sprite.setFlipX(true);
+              entry = { sprite, hp, x };
+              this.sprites.set(side.id, entry);
+            }
+            const live = entry;
+            if (live.x !== x) {
+              live.x = x;
+              this.tweens.add({ targets: live.sprite, x, duration: 500, ease: 'Cubic.easeOut' });
+            }
+            if (hp < live.hp) {
+              this.tweens.add({
+                targets: live.sprite,
+                x: live.x + (index === 0 ? -14 : 14),
+                duration: 70,
+                yoyo: true,
+                repeat: 3,
+                onComplete: () => live.sprite.setX(live.x),
+              });
+              this.tweens.add({ targets: live.sprite, alpha: 0.35, duration: 90, yoyo: true, repeat: 2 });
+            }
+            live.hp = hp;
           });
         }
       }
@@ -303,7 +329,7 @@ function PhaserBoard({ projection, assetIndex }: { projection: Projection; asset
         type: Phaser.AUTO,
         parent,
         width: 960,
-        height: 150,
+        height: 180,
         transparent: true,
         audio: { noAudio: true },
         banner: false,
@@ -316,5 +342,5 @@ function PhaserBoard({ projection, assetIndex }: { projection: Projection; asset
       game?.destroy(true);
     };
   }, [projection.templateId]);
-  return <div ref={host} className="pointer-events-none absolute inset-x-4 top-[8%] z-0 h-28 md:inset-x-10 md:h-36" aria-hidden="true" />;
+  return <div ref={host} className="pointer-events-none absolute inset-x-10 top-[18%] z-0 hidden h-40 md:block lg:top-[24%] lg:h-48" aria-hidden="true" />;
 }

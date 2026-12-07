@@ -130,7 +130,9 @@ export function RoomScreen({
     <main
       id="content"
       className={
-        dark ? 'min-h-screen bg-(--ink) text-(--paper)' : 'mx-auto max-w-5xl px-4 py-4'
+        dark
+          ? 'min-h-screen bg-(--ink) px-4 py-4 text-(--paper) md:px-8 md:py-6'
+          : 'mx-auto max-w-5xl px-4 py-4'
       }
     >
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -158,6 +160,9 @@ export function RoomScreen({
         <p role="alert" className="mb-3 rounded-xl bg-(--vermilion) px-3 py-2 text-white">
           {error}
         </p>
+      ) : null}
+      {projection.phase === 'FINISHED' || projection.phase === 'FINISHING' ? (
+        <FinalPanel projection={projection} dark={dark} />
       ) : null}
       {projection.fighter || projection.race || projection.boss || projection.board ? (
         <GameStage projection={projection} assetIndex={assets} reducedMotion={reduced} />
@@ -602,4 +607,62 @@ function usePrefersReducedMotion(): boolean {
     return () => media.removeEventListener('change', onChange);
   }, []);
   return reduced;
+}
+
+// End-of-game panel for host, players and the projector. Shows each side's final state in its
+// original order; individuals are never ranked on screen (spec: no public ranking by default).
+function FinalPanel({ projection, dark }: { projection: Projection; dark: boolean }) {
+  const fighter = projection.fighter;
+  const race = projection.race;
+  let headline = 'Trò chơi đã kết thúc';
+  let rows: { id: string; name: string; detail: string }[] = [];
+  if (fighter) {
+    const byHp = [...fighter.sides].sort((a, b) => b.hp - a.hp);
+    if (byHp.length > 1)
+      headline = byHp[0].hp > byHp[1].hp ? `${byHp[0].name} thắng!` : 'Hai bên hòa!';
+    rows = fighter.sides.map((side) => ({
+      id: side.id,
+      name: side.name,
+      detail: `${side.hp}/${fighter.maxHp} máu`,
+    }));
+  } else if (race) {
+    rows = race.sides.map((side) => ({
+      id: side.id,
+      name: side.name,
+      detail: side.finished ? 'Đã về đích' : `${side.position}/${race.trackLength}`,
+    }));
+  } else if (projection.boss) {
+    if (projection.boss.hp <= 0) headline = 'Cả lớp đã hạ boss!';
+    rows = [{ id: 'boss', name: 'Boss', detail: `${projection.boss.hp}/${projection.boss.maxHp}` }];
+  } else if (projection.board) {
+    rows = projection.board.rows.map((row) => ({
+      id: row.id,
+      name: row.name,
+      detail: `${row.value}/${row.max}`,
+    }));
+  }
+  return (
+    <section role="status" className={`mb-4 rounded-3xl p-5 ${dark ? 'bg-white/10' : 'bg-white'}`}>
+      <p className="text-sm uppercase tracking-wide opacity-70">Kết thúc</p>
+      <h2 className="serif text-3xl md:text-5xl">{headline}</h2>
+      {rows.length ? (
+        <ul className="mt-4 grid gap-2 md:grid-cols-2">
+          {rows.map((row) => (
+            <li
+              key={row.id}
+              className={`flex items-center justify-between rounded-2xl px-4 py-3 ${dark ? 'bg-white/10' : 'bg-(--paper)'}`}
+            >
+              <span className="text-lg font-semibold">{row.name}</span>
+              <span className="tabular-nums">{row.detail}</span>
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {projection.me ? (
+        <p className="mt-4">
+          Cảm ơn {projection.me.alias}! Giáo viên sẽ xem kết quả trong báo cáo.
+        </p>
+      ) : null}
+    </section>
+  );
 }

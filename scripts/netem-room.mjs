@@ -3,6 +3,16 @@ import { createRequire } from 'node:module';
 
 const base = process.env.BASE_URL || 'http://localhost:8080';
 const dockerBin = (process.env.DOCKER || 'docker').split(' ');
+// Native mode (no Docker): the API runs on this host. tc netem is not used here because it would
+// impair the whole host; a local toxiproxy (TOXIPROXY_URL) sits in front of API_UPSTREAM instead.
+const toxiproxyUrl = process.env.TOXIPROXY_URL || 'http://127.0.0.1:8474';
+const apiUpstream = process.env.API_UPSTREAM || '127.0.0.1:4000';
+const hasDocker = await new Promise((resolve) => {
+  const child = spawn(dockerBin[0], [...dockerBin.slice(1), 'ps', '-q'], { stdio: 'ignore' });
+  child.on('error', () => resolve(false));
+  child.on('exit', (code) => resolve(code === 0));
+});
+const native = process.env.NETEM_NATIVE === '1' || !hasDocker;
 const require = createRequire(new URL('../apps/web/package.json', import.meta.url));
 const { io } = require('socket.io-client');
 
@@ -37,8 +47,55 @@ function run(args) {
   });
 }
 
+async function addToxics(upstream, listen) {
+  await fetch(`${toxiproxyUrl}/proxies/api`, { method: 'DELETE' }).catch(() => {});
+  const created = await fetch(`${toxiproxyUrl}/proxies`, {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ name: 'api', listen, upstream, enabled: true }),
+  });
+  if (!created.ok) throw new Error(`toxiproxy create ${created.status}`);
+  for (const [stream, toxics] of [
+    [
+      'downstream',
+      [
+        { name: 'lag', type: 'latency', attributes: { latency: 250, jitter: 80 } },
+        {
+          name: 'slice',
+          type: 'slicer',
+          attributes: { average_size: 80, size_variation: 40, delay: 15 },
+        },
+        { name: 'bw', type: 'bandwidth', attributes: { rate: 64 } },
+      ],
+    ],
+    ['upstream', [{ name: 'lag-up', type: 'latency', attributes: { latency: 120, jitter: 60 } }]],
+  ]) {
+    for (const toxic of toxics) {
+      const res = await fetch(`${toxiproxyUrl}/proxies/api/toxics`, {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ ...toxic, stream }),
+      });
+      if (!res.ok) throw new Error(`toxic ${toxic.name} ${res.status}`);
+    }
+  }
+}
+
+async function impairNative() {
+  const version = await fetch(`${toxiproxyUrl}/version`).catch(() => null);
+  if (!version?.ok) throw new Error(`no Docker and no toxiproxy at ${toxiproxyUrl}`);
+  console.log(
+    'native mode: tc netem not applied to the host, using local toxiproxy latency+slicer+bandwidth',
+  );
+  await addToxics(apiUpstream, '127.0.0.1:8666');
+  return async () => {
+    await fetch(`${toxiproxyUrl}/proxies/api`, { method: 'DELETE' }).catch(() => {});
+  };
+}
+
 async function impair(apiName) {
-  const tc = await run( [
+  if (native) return impairNative();
+  const tc = await run([
     'run',
     '--rm',
     '--network',
@@ -52,7 +109,7 @@ async function impair(apiName) {
   ]);
   if (tc === 0)
     return async () => {
-      await run( [
+      await run([
         'run',
         '--rm',
         '--network',
@@ -82,8 +139,8 @@ async function impair(apiName) {
       code === 0 ? resolve(out.trim()) : reject(new Error('inspect failed')),
     );
   });
-  await run( ['rm', '-f', 'eduplay-toxiproxy']);
-  const started = await run( [
+  await run(['rm', '-f', 'eduplay-toxiproxy']);
+  const started = await run([
     'run',
     '-d',
     '--name',
@@ -128,20 +185,24 @@ async function impair(apiName) {
     }),
   });
   return async () => {
-    await run( ['rm', '-f', 'eduplay-toxiproxy']);
+    await run(['rm', '-f', 'eduplay-toxiproxy']);
   };
 }
 
-const names = await new Promise((resolve, reject) => {
-  const child = spawn(dockerBin[0], [...dockerBin.slice(1), 'ps', '--format', '{{.Names}}']);
-  let out = '';
-  child.stdout.on('data', (chunk) => {
-    out += chunk;
-  });
-  child.on('exit', (code) => (code === 0 ? resolve(out) : reject(new Error('docker ps failed'))));
-});
+const names = native
+  ? ''
+  : await new Promise((resolve, reject) => {
+      const child = spawn(dockerBin[0], [...dockerBin.slice(1), 'ps', '--format', '{{.Names}}']);
+      let out = '';
+      child.stdout.on('data', (chunk) => {
+        out += chunk;
+      });
+      child.on('exit', (code) =>
+        code === 0 ? resolve(out) : reject(new Error('docker ps failed')),
+      );
+    });
 const apiName = names.split('\n').find((name) => name.includes('api'));
-if (!apiName) throw new Error('api container not running');
+if (!native && !apiName) throw new Error('api container not running');
 
 const login = await api('/v1/auth/login', {
   method: 'POST',
@@ -203,7 +264,7 @@ const commandId = `answer-netem-${session.json.sessionId.slice(0, 8)}`;
 const cleanup = await impair(apiName);
 const origin =
   process.env.NETEM_ORIGIN ||
-  (await fetch('http://127.0.0.1:8474/proxies/api')
+  (await fetch(`${toxiproxyUrl}/proxies/api`)
     .then((res) => (res.ok ? 'http://127.0.0.1:8666' : base))
     .catch(() => base));
 try {
