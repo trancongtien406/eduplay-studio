@@ -48,7 +48,7 @@ export default function StudioPage() {
           <h1 className="serif text-4xl">{m.studio}</h1>
           <div className="mt-4 flex flex-wrap gap-3">
             <Link
-              className="inline-flex min-h-11 items-center rounded-full bg-[var(--ink)] px-4 py-2 text-[var(--paper)]"
+              className="inline-flex min-h-11 items-center rounded-full bg-(--ink) px-4 py-2 text-(--paper)"
               href="/studio/library/new"
             >
               Tạo bộ nội dung
@@ -85,7 +85,7 @@ export default function StudioPage() {
             </Link>
             {me?.role === 'PLATFORM' ? (
               <Link
-                className="inline-flex min-h-11 items-center rounded-full bg-[var(--ink)] px-4 py-2 text-white"
+                className="inline-flex min-h-11 items-center rounded-full bg-(--ink) px-4 py-2 text-white"
                 href="/platform"
               >
                 Nền tảng
@@ -93,7 +93,7 @@ export default function StudioPage() {
             ) : null}
             {me?.role === 'ADMIN' ? (
               <Link
-                className="inline-flex min-h-11 items-center rounded-full bg-[var(--teal)] px-4 py-2 text-white"
+                className="inline-flex min-h-11 items-center rounded-full bg-(--teal) px-4 py-2 text-white"
                 href="/studio/admin"
               >
                 Quản trị trường
@@ -123,7 +123,7 @@ export default function StudioPage() {
                 assetKey="platform.empty.library"
                 index={assets}
                 fit="cover"
-                className="aspect-[4/3] w-full max-w-sm rounded-3xl"
+                className="aspect-4/3 w-full max-w-sm rounded-3xl"
               />
             ) : null}
             {sets.map((row) => (
@@ -151,7 +151,7 @@ export default function StudioPage() {
                 assetKey="platform.empty.session"
                 index={assets}
                 fit="cover"
-                className="mt-3 aspect-[4/3] w-full rounded-2xl"
+                className="mt-3 aspect-4/3 w-full rounded-2xl"
               />
             </>
           ) : null}
@@ -160,7 +160,7 @@ export default function StudioPage() {
               <li key={session.id}>
                 <Link
                   href={`/studio/sessions/${session.id}/host`}
-                  className="block rounded-2xl bg-[var(--paper)] p-3"
+                  className="block rounded-2xl bg-(--paper) p-3"
                 >
                   <span className="font-semibold">{session.title}</span>
                   <span className="block text-sm">

@@ -1,5 +1,5 @@
-import { commitCommand, type SessionStore, type SessionTx } from './commit';
-import type { CoreState, GameCommand, StoredEvent } from './state';
+import { commitCommand, type SessionStore, type SessionTx } from './commit.js';
+import type { CoreState, GameCommand, StoredEvent } from './state.js';
 
 export interface MemoryStore extends SessionStore {
   read(): { state: CoreState; lastSeq: number };

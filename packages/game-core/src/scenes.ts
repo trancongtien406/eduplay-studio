@@ -1,7 +1,7 @@
 import type { LearningItem } from '@eduplay/contracts';
-import { choiceApplyBatch, choicesBatch, defaultBatchAction, initBatch, isBatchClass, outcomeBatch, rowsBatch } from './scenes-batch';
-import { choiceApplyRest, choicesRest, defaultRestAction, initRest, isRestClass, outcomeRest, rowsRest } from './scenes-rest';
-import type { CoreState, RoundOutcome, SideState } from './state';
+import { choiceApplyBatch, choicesBatch, defaultBatchAction, initBatch, isBatchClass, outcomeBatch, rowsBatch } from './scenes-batch.js';
+import { choiceApplyRest, choicesRest, defaultRestAction, initRest, isRestClass, outcomeRest, rowsRest } from './scenes-rest.js';
+import type { CoreState, RoundOutcome, SideState } from './state.js';
 
 const CLASS_SCENES = new Set(['debate', 'courtroom', 'restaurant', 'hospital', 'egypt']);
 

@@ -54,7 +54,7 @@ export default function TournamentPage({ params }: { params: Promise<{ id: strin
               className="flex items-center justify-between rounded-3xl bg-white px-4 py-3"
             >
               <span>
-                <span className="text-sm text-[var(--ink)]/60">Nhánh {entry.slot}</span>
+                <span className="text-sm text-(--ink)/60">Nhánh {entry.slot}</span>
                 <br />
                 {entry.className}
               </span>

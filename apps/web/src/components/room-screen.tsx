@@ -130,7 +130,7 @@ export function RoomScreen({
     <main
       id="content"
       className={
-        dark ? 'min-h-screen bg-[var(--ink)] text-[var(--paper)]' : 'mx-auto max-w-5xl px-4 py-4'
+        dark ? 'min-h-screen bg-(--ink) text-(--paper)' : 'mx-auto max-w-5xl px-4 py-4'
       }
     >
       <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
@@ -155,7 +155,7 @@ export function RoomScreen({
         </div>
       ) : null}
       {error ? (
-        <p role="alert" className="mb-3 rounded-xl bg-[var(--vermilion)] px-3 py-2 text-white">
+        <p role="alert" className="mb-3 rounded-xl bg-(--vermilion) px-3 py-2 text-white">
           {error}
         </p>
       ) : null}
@@ -289,7 +289,7 @@ export function RoomScreen({
                 </Button>
               ) : null}
               {projection.revealed ? (
-                <div className="mt-4 rounded-2xl bg-[var(--paper)] p-4 text-[var(--ink)]">
+                <div className="mt-4 rounded-2xl bg-(--paper) p-4 text-(--ink)">
                   <p className="text-sm">{m.explain}</p>
                   <p className="text-xl font-semibold">{projection.revealed.correctLabel}</p>
                   <p>{projection.revealed.explanation}</p>
@@ -298,8 +298,8 @@ export function RoomScreen({
             </section>
           ) : null}
           {role === 'host' && projection.answerKey && !projection.revealed ? (
-            <aside className="rounded-3xl border border-dashed border-[var(--vermilion)] bg-white p-4">
-              <p className="text-sm text-[var(--vermilion)]">{m.teacherOnly}</p>
+            <aside className="rounded-3xl border border-dashed border-(--vermilion) bg-white p-4">
+              <p className="text-sm text-(--vermilion)">{m.teacherOnly}</p>
               <p className="text-xl font-semibold">{projection.answerKey.correctLabel}</p>
               <p>{projection.answerKey.explanation}</p>
             </aside>
@@ -458,7 +458,7 @@ export function RoomScreen({
               </Button>
               {projection.phase === 'FINISHED' || projection.phase === 'FINISHING' ? (
                 <a
-                  className="inline-flex min-h-11 items-center rounded-full bg-[var(--teal)] px-4 text-white"
+                  className="inline-flex min-h-11 items-center rounded-full bg-(--teal) px-4 text-white"
                   href={`/studio/reports/${sessionId}`}
                 >
                   {m.report}

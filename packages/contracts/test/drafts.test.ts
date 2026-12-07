@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { draftToItemDraft, parseAiItems, textFromOfficeXml, textToDrafts } from '../src/drafts';
+import { draftToItemDraft, parseAiItems, textFromOfficeXml, textToDrafts } from '../src/drafts.js';
 
 describe('drafts', () => {
   it('turns long paragraphs into reviewable short answers', () => {

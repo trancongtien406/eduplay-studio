@@ -1,7 +1,7 @@
 import type { AttemptStatus, ErrorCode, LearningItem } from '@eduplay/contracts';
-import { bindVariables, correctLabel, gradeItem } from './grade';
-import { choiceList } from './choices';
-import { emptySide, shuffle, teamColor } from './create';
+import { bindVariables, correctLabel, gradeItem } from './grade.js';
+import { choiceList } from './choices.js';
+import { emptySide, shuffle, teamColor } from './create.js';
 import {
   applySceneChoice,
   applySceneOutcome,
@@ -10,7 +10,7 @@ import {
   isClassScene,
   keepsEnergy,
   keepsShield,
-} from './scenes';
+} from './scenes.js';
 import type {
   AttemptState,
   CoreState,
@@ -19,7 +19,7 @@ import type {
   ReduceResult,
   RoundOutcome,
   SideState,
-} from './state';
+} from './state.js';
 
 const HOST = new Set([
   'LOCK_LOBBY',

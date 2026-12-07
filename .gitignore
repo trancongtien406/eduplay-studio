@@ -12,3 +12,4 @@ apps/web/public/assets/index.json
 *.tsbuildinfo
 tmp
 .pnpm-store
+packages/db/src/generated

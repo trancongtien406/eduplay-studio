@@ -1,6 +1,6 @@
 import { type ContentRights, contentRights } from '@eduplay/contracts';
-import { type TeacherCtx, apiError } from './http';
-import type { PrismaService } from './prisma.service';
+import { type TeacherCtx, apiError } from './http.js';
+import type { PrismaService } from './prisma.service.js';
 
 export async function loadRights(
   prisma: PrismaService,

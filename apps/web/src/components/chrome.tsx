@@ -77,7 +77,7 @@ export function Topbar({ studio = false }: { studio?: boolean }) {
         )}
         <button
           type="button"
-          className="min-h-11 rounded-full border border-[var(--line)] px-3 py-2"
+          className="min-h-11 rounded-full border border-(--line) px-3 py-2"
           aria-label={m.language}
           onClick={toggle}
         >

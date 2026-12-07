@@ -1,5 +1,5 @@
 import type { LearningItem } from '@eduplay/contracts';
-import type { CoreState, RoundOutcome, SideState } from './state';
+import type { CoreState, RoundOutcome, SideState } from './state.js';
 
 type Meter = { id: string; label: string; value: number; max: number };
 

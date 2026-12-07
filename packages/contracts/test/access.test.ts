@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { contentRights, rotateRefresh, sniffOfficeUpload } from '../src/access';
+import { contentRights, rotateRefresh, sniffOfficeUpload } from '../src/access.js';
 
 describe('school access', () => {
   it('lets an owner publish and keeps a co-author on edit-only until granted', () => {

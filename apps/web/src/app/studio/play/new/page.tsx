@@ -86,7 +86,7 @@ function Wizard() {
               <option value="HYBRID">{m.hybrid}</option>
             </select>
           </label>
-          {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+          {error ? <p className="text-(--vermilion)">{error}</p> : null}
           <Button type="submit">Tạo phòng</Button>
         </form>
       </main>

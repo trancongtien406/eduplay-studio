@@ -1,4 +1,4 @@
-import type { AssetManifestEntry } from './assets';
+import type { AssetManifestEntry } from './assets.js';
 
 export const EDUPLAY_PACK = 'avatar-pack-eduplay';
 export const CARTOON_PACK = 'avatar-pack-cartoon';

@@ -1,6 +1,6 @@
 import { itemMatchesSpec, type GameConfig, type LearningItem, type Objective, type PlayMode } from '@eduplay/contracts';
-import { hashSeed, mulberry32Step } from './rng';
-import type { CoreState, SideState } from './state';
+import { hashSeed, mulberry32Step } from './rng.js';
+import type { CoreState, SideState } from './state.js';
 
 export interface CreateStateInput {
   sessionId: string;

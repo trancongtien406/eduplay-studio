@@ -1,6 +1,6 @@
 import type { PrismaClient } from '@eduplay/db';
 import { type CommitResult, type GameCommand, commitBatch } from '@eduplay/game-core';
-import { persistRoomLog, prismaSessionStore } from './session.store';
+import { persistRoomLog, prismaSessionStore } from './session.store.js';
 
 interface Waiter {
   command: GameCommand;

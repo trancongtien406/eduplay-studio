@@ -1,7 +1,7 @@
-import { choiceList } from './choices';
-import { sceneRows } from './scenes';
-import { correctLabel } from './grade';
-import type { AttemptState, CoreState, Projection, ProjectionRole, PublicQuestion, PublicSide, StoredEvent } from './state';
+import { choiceList } from './choices.js';
+import { sceneRows } from './scenes.js';
+import { correctLabel } from './grade.js';
+import type { AttemptState, CoreState, Projection, ProjectionRole, PublicQuestion, PublicSide, StoredEvent } from './state.js';
 
 const SECRET_KEYS = new Set([
   'answerSpec',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CARTOON_PACK, avatarChoices, validateAvatarChoice } from '../src/avatars';
+import { CARTOON_PACK, avatarChoices, validateAvatarChoice } from '../src/avatars.js';
 
 describe('avatar packs', () => {
   it('keeps EduPlay faces when the cartoon pack is off and rejects a cartoon id', () => {

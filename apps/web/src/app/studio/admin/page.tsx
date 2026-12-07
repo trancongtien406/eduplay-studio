@@ -167,7 +167,7 @@ export default function AdminPage() {
           ))}
         </section>
         {notice ? <p>{notice}</p> : null}
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

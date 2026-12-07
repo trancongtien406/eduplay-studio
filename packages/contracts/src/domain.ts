@@ -123,7 +123,7 @@ export const learningItemSchema = z.object({
   difficulty: z.number().int().min(1).max(5),
   timeLimitSec: z.number().int().min(0).max(600),
   objectiveId: z.string().min(1).nullable(),
-  bound: z.record(z.number()).optional(),
+  bound: z.record(z.string(), z.number()).optional(),
 });
 export type LearningItem = z.infer<typeof learningItemSchema>;
 
@@ -191,18 +191,18 @@ export const commandBodySchema = z.object({
   commandId: z.string().min(8).max(80),
   expectedRevision: z.number().int().nonnegative(),
   type: z.enum(commandTypes),
-  payload: z.record(z.unknown()).optional(),
+  payload: z.record(z.string(), z.unknown()).optional(),
 });
 
 export const signupSchema = z.object({
   name: z.string().min(2).max(80),
-  email: z.string().email().max(200),
+  email: z.email().max(200),
   password: z.string().min(8).max(200),
   organizationName: z.string().min(2).max(120),
 });
 
 export const loginSchema = z.object({
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(1).max(200),
 });
 

@@ -2,9 +2,9 @@ import { learningItemSchema } from '@eduplay/contracts';
 import { gradeItem } from '@eduplay/game-core';
 import { Body, Controller, Get, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
-import { teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { RedisService } from '../../common/redis.service';
+import { teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { RedisService } from '../../common/redis.service.js';
 
 @Controller()
 export class AssessmentController {

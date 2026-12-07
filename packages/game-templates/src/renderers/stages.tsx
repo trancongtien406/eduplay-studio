@@ -2,8 +2,9 @@
 
 import type { Projection } from '@eduplay/game-core';
 import { useEffect, useRef, type ReactNode } from 'react';
-import { restScenes } from '../assets';
-import { avatarById } from '../avatars';
+// The renderers are bundled from source by Next; the data modules come from the
+// package build so Turbopack never has to map NodeNext `.js` imports back to `.ts`.
+import { avatarById, restScenes } from '@eduplay/game-templates';
 import { AssetSlot } from './asset-slot';
 
 export function GameStage({
@@ -42,7 +43,7 @@ function FighterBoard({ projection, assetIndex }: { projection: Projection; asse
   return (
     <div className="grid gap-3 md:grid-cols-2">
       {projection.fighter?.sides.map((side) => (
-        <div key={side.id} className="rounded-2xl bg-black/45 p-3 backdrop-blur-sm">
+        <div key={side.id} className="rounded-2xl bg-black/45 p-3 backdrop-blur-xs">
           <div className="flex items-center gap-3">
             <AssetSlot
               templateId={projection.templateId}
@@ -83,7 +84,7 @@ function RaceBoard({ projection, assetIndex }: { projection: Projection; assetIn
       {projection.race?.sides.map((side) => {
         const progress = Math.max(0, Math.min(100, (side.position / track) * 100));
         return (
-          <div key={side.id} className="rounded-2xl bg-black/45 p-3 backdrop-blur-sm">
+          <div key={side.id} className="rounded-2xl bg-black/45 p-3 backdrop-blur-xs">
             <div className="mb-2 flex items-center justify-between gap-3 text-sm">
               <span className="inline-flex min-w-0 items-center gap-2 font-semibold">
                 <Rider avatarId={riderId(projection, side.id)} assetIndex={assetIndex} className="h-8 w-8" />
@@ -129,7 +130,7 @@ function BossBoard({ projection, assetIndex }: { projection: Projection; assetIn
   if (!boss) return null;
   const ratio = boss.maxHp ? Math.max(0, Math.min(100, (boss.hp / boss.maxHp) * 100)) : 0;
   return (
-    <div className="rounded-2xl bg-black/50 p-3 backdrop-blur-sm">
+    <div className="rounded-2xl bg-black/50 p-3 backdrop-blur-xs">
       <div className="flex items-center gap-3">
         <AssetSlot templateId={projection.templateId} assetKey="boss.character.boss" index={assetIndex} fit="contain" className="h-16 w-16" />
         <div className="min-w-0 flex-1">
@@ -180,7 +181,7 @@ function BoardView({ projection, assetIndex }: { projection: Projection; assetIn
   if (!board) return null;
   const hero = HERO_KEY[projection.templateId];
   return (
-    <div className="space-y-3 rounded-2xl bg-black/50 p-3 backdrop-blur-sm">
+    <div className="space-y-3 rounded-2xl bg-black/50 p-3 backdrop-blur-xs">
       <div className="flex items-center gap-3">
         {hero ? <AssetSlot templateId={projection.templateId} assetKey={hero} index={assetIndex} fit="contain" className="h-16 w-16 shrink-0" /> : null}
         <div className="min-w-0 flex-1 space-y-2">
@@ -298,7 +299,8 @@ function PhaserBoard({ projection, assetIndex }: { projection: Projection; asset
         }
       }
       game = new Phaser.Game({
-        type: Phaser.CANVAS,
+        // Phaser 4 deprecates the Canvas renderer; AUTO picks WebGL and falls back to Canvas.
+        type: Phaser.AUTO,
         parent,
         width: 960,
         height: 150,

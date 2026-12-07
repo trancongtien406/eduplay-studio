@@ -95,7 +95,7 @@ export default function TournamentsPage() {
           </div>
           <Button type="submit">Tạo lịch</Button>
         </form>
-        {error ? <p className="mt-3 text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="mt-3 text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

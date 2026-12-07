@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { cleanAlias } from '../src/alias';
-import { parseContentCsv } from '../src/csv';
+import { cleanAlias } from '../src/alias.js';
+import { parseContentCsv } from '../src/csv.js';
 
 const SAMPLE = `type,prompt,options,answer,explanation,objective,difficulty,time_limit
 multiple_choice,Thủ đô của Việt Nam là đâu?,Hà Nội|Huế|Đà Nẵng,Hà Nội,Hà Nội là thủ đô,dia-ly,1,20

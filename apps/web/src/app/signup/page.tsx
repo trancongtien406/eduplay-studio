@@ -63,7 +63,7 @@ export default function SignupPage() {
               required
             />
           </label>
-          {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+          {error ? <p className="text-(--vermilion)">{error}</p> : null}
           <Button type="submit">Tạo và vào studio</Button>
         </form>
       </main>

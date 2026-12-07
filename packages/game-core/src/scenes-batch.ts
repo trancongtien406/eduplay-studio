@@ -1,5 +1,5 @@
 import type { LearningItem } from '@eduplay/contracts';
-import type { CoreState, RoundOutcome, SideState } from './state';
+import type { CoreState, RoundOutcome, SideState } from './state.js';
 
 const CLASS = new Set(['summit', 'relay-story', 'world-director', 'siege', 'logistics', 'tree-of-life', 'safe-crack']);
 

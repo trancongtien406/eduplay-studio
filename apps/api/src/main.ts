@@ -5,8 +5,8 @@ import cookieParser from 'cookie-parser';
 import type { NextFunction, Request, Response } from 'express';
 import { json } from 'express';
 import { ZodError } from 'zod';
-import { AppModule } from './app.module';
-import { loadSecrets } from './common/secrets';
+import { AppModule } from './app.module.js';
+import { loadSecrets } from './common/secrets.js';
 
 @Catch(ZodError)
 class ZodFilter implements ExceptionFilter {

@@ -1,4 +1,4 @@
-import type { CoreState } from './state';
+import type { CoreState } from './state.js';
 
 export interface LearningReport {
   accuracy: number | null;

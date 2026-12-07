@@ -83,7 +83,7 @@ export default function WorldPage({ params }: { params: Promise<{ id: string }> 
             Đóng thế giới
           </Button>
         </div>
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

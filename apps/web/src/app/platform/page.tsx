@@ -111,7 +111,7 @@ export default function PlatformPage() {
             ))}
           </ul>
         </section>
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

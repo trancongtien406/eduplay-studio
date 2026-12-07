@@ -1,9 +1,3 @@
-import { PrismaClient } from '@prisma/client';
-
-export { PrismaClient };
-export * from '@prisma/client';
-export { saveSessionReport } from './report';
-
-export function createPrisma(): PrismaClient {
-  return new PrismaClient();
-}
+export { createAdapter, createPrisma, poolOptions } from './client.js';
+export * from './generated/prisma/client.js';
+export { saveSessionReport } from './report.js';

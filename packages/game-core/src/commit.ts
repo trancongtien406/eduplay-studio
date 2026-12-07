@@ -1,6 +1,6 @@
 import type { ErrorCode } from '@eduplay/contracts';
-import type { CoreState, GameCommand, StoredEvent } from './state';
-import { reduce, reduceInPlace } from './reduce';
+import type { CoreState, GameCommand, StoredEvent } from './state.js';
+import { reduce, reduceInPlace } from './reduce.js';
 
 export interface CommandReceiptKey {
   actorId: string;

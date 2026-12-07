@@ -115,7 +115,7 @@ function JoinForm() {
                   aria-checked={picked === avatar.id}
                   aria-label={avatar.name}
                   disabled={!avatar.selectable}
-                  className={`flex min-h-16 flex-col items-center justify-center rounded-2xl border p-1 ${picked === avatar.id ? 'border-[var(--ink)] bg-white' : 'border-transparent bg-white/70'} ${avatar.taken && !avatar.selectable ? 'opacity-35' : ''}`}
+                  className={`flex min-h-16 flex-col items-center justify-center rounded-2xl border p-1 ${picked === avatar.id ? 'border-(--ink) bg-white' : 'border-transparent bg-white/70'} ${avatar.taken && !avatar.selectable ? 'opacity-35' : ''}`}
                   onClick={() => setPicked(avatar.id)}
                   onKeyDown={(event) => {
                     if (!['ArrowRight', 'ArrowLeft', 'ArrowDown', 'ArrowUp'].includes(event.key))

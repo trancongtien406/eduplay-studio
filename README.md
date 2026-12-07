@@ -68,7 +68,7 @@ AI drafting uses the same review batch. It stays hidden until `AI_API_KEY` is se
 ## Local checks
 
 ```bash
-pnpm install
+pnpm install   # Node 26 LTS, pnpm 12.26.0 (see docs/UPGRADE.md)
 pnpm test
 pnpm --filter @eduplay/api exec tsc -p tsconfig.json --noEmit
 ```

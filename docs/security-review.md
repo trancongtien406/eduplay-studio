@@ -31,12 +31,14 @@ Lần này chạy trên máy compose local, không phải pentest độc lập v
 
 ## Phụ thuộc
 
-`pnpm audit` báo 7 critical và 29 high. Chưa nâng trong lát này vì các bản vá kéo theo đổi lớn:
+Ngày 2026-12-07 toàn bộ thư viện đã lên bản ổn định mới nhất (Next.js 16.5.1, Prisma 7.10.1, Zod 4.6.7, NestJS 12.6.3, Node 26 LTS...). Chi tiết trong `docs/UPGRADE.md`.
 
-- Next.js 15.2.4 có các advisory RCE; bản vá nằm ở 15.5.x. Ứng dụng chưa được dựng lại trên bản đó.
-- Zod 3 không có bản vá cho advisory bộ sưu tập quá lớn (bản vá là Zod 4). Schema hiện có `max` trên mảng và chuỗi.
-- `body-parser` và `ws` nằm trong Nest và socket.io-client, chưa override.
-- Tinypool/Vitest chỉ ảnh hưởng khi bật UI của Vitest, không chạy trong production.
+`pnpm audit` sau khi nâng: 0 critical, 0 high, 0 moderate, 0 low. Hai lỗ hổng high còn lại ở phụ thuộc gián tiếp được ghim bằng `overrides` trong `pnpm-workspace.yaml`:
+
+- `effect` < 3.22.1 (GHSA-7589-6fvf-x4pw), đi vào qua `@prisma/config`; ghim 3.22.6.
+- `ws` < 8.23.0 (GHSA-37g9-w4hg-h9qr), đi vào qua `socket.io-client`; ghim 8.23.1.
+
+Trước khi nâng, `pnpm audit` báo 85 lỗ hổng (7 critical, 29 high). CI giờ chặn khi có high hoặc critical.
 
 ## Mạng kém
 

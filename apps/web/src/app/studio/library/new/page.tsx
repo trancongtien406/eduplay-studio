@@ -47,7 +47,7 @@ export default function NewContentPage() {
               placeholder="Tiểu học"
             />
           </label>
-          {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+          {error ? <p className="text-(--vermilion)">{error}</p> : null}
           <Button type="submit">Tạo</Button>
         </form>
       </main>

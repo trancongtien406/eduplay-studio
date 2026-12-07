@@ -3,10 +3,10 @@ import type { Prisma } from '@eduplay/db';
 import { defaultConfig, getPlayableTemplate, listTemplates } from '@eduplay/game-templates';
 import { Body, Controller, Get, Headers, Param, Patch, Post, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
-import { apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { assertRights } from '../../common/rights';
-import { AuditService } from '../audit/audit.service';
+import { apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { assertRights } from '../../common/rights.js';
+import { AuditService } from '../audit/audit.service.js';
 
 @Controller()
 export class CatalogController {

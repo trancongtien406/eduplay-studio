@@ -1,8 +1,8 @@
 import { Body, Controller, Get, Param, Patch, Post, Query, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { z } from 'zod';
-import { type RoomCtx, type TeacherCtx, apiError, roomFromRequest, teacherFromRequest } from '../../common/http';
-import { SessionsService } from './sessions.service';
+import { type RoomCtx, type TeacherCtx, apiError, roomFromRequest, teacherFromRequest } from '../../common/http.js';
+import { SessionsService } from './sessions.service.js';
 
 @Controller('sessions')
 export class SessionsController {
@@ -46,7 +46,7 @@ export class SessionsController {
 
   @Post(':id/transfer')
   transfer(@Req() req: Request, @Param('id') id: string, @Body() body: unknown) {
-    const input = z.object({ email: z.string().email() }).parse(body);
+    const input = z.object({ email: z.email() }).parse(body);
     return this.sessions.transfer(teacherFromRequest(req), id, input.email);
   }
 

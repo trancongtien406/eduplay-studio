@@ -168,13 +168,13 @@ export default function PracticePage({ params }: { params: Promise<{ token: stri
               </p>
             ) : null}
             {feedback ? (
-              <p className="mt-2 whitespace-pre-wrap rounded-2xl bg-[var(--paper)] p-3">
+              <p className="mt-2 whitespace-pre-wrap rounded-2xl bg-(--paper) p-3">
                 {feedback}
               </p>
             ) : null}
           </section>
         ) : null}
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

@@ -3,11 +3,11 @@ import type { Prisma } from '@eduplay/db';
 import { Body, Controller, Get, Param, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { z } from 'zod';
-import { type TeacherCtx, apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { RedisService } from '../../common/redis.service';
-import { loadRights } from '../../common/rights';
-import { itemData, materialize } from './content.controller';
+import { type TeacherCtx, apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { RedisService } from '../../common/redis.service.js';
+import { loadRights } from '../../common/rights.js';
+import { itemData, materialize } from './content.controller.js';
 
 const uploadSchema = z.object({
   filename: z.string().min(1).max(180),

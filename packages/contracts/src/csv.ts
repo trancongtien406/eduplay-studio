@@ -1,4 +1,4 @@
-import type { ItemType } from './domain';
+import type { ItemType } from './domain.js';
 
 export interface CsvDraft {
   type: ItemType;

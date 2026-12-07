@@ -1,9 +1,9 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { assetsFor } from '../src/assets';
-import { catalog } from '../src/catalog';
-import { getPlayableTemplate, templates } from '../src/templates';
+import { assetsFor } from '../src/assets.js';
+import { catalog } from '../src/catalog.js';
+import { getPlayableTemplate, templates } from '../src/templates.js';
 
 describe('template catalog', () => {
   it('lists 64 games and ships a playable ruleset in each catalog group', () => {

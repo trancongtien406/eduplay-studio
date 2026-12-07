@@ -2,11 +2,11 @@ import { type CoreState, project } from '@eduplay/game-core';
 import type { OnModuleInit } from '@nestjs/common';
 import { ConnectedSocket, MessageBody, type OnGatewayConnection, SubscribeMessage, WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import type { Server, Socket } from 'socket.io';
-import { sha256 } from '../../common/crypto';
-import { PrismaService } from '../../common/prisma.service';
-import { RedisService } from '../../common/redis.service';
-import { verifyToken } from '../../common/tokens';
-import { SessionsService } from './sessions.service';
+import { sha256 } from '../../common/crypto.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { RedisService } from '../../common/redis.service.js';
+import { verifyToken } from '../../common/tokens.js';
+import { SessionsService } from './sessions.service.js';
 
 interface SocketAuth {
   role: 'host' | 'player' | 'display';

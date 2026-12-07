@@ -28,14 +28,14 @@ import {
   validateAvatarChoice,
 } from '@eduplay/game-templates';
 import { Injectable } from '@nestjs/common';
-import { decryptSecret, encryptSecret, hmacCode, makeJoinCode, sha256 } from '../../common/crypto';
-import { type RoomCtx, type TeacherCtx, apiError } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { RedisService } from '../../common/redis.service';
-import { assertRights } from '../../common/rights';
-import { signRoom } from '../../common/tokens';
-import { AuditService } from '../audit/audit.service';
-import { enqueueRoomCommand } from './room-queue';
+import { decryptSecret, encryptSecret, hmacCode, makeJoinCode, sha256 } from '../../common/crypto.js';
+import { type RoomCtx, type TeacherCtx, apiError } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { RedisService } from '../../common/redis.service.js';
+import { assertRights } from '../../common/rights.js';
+import { signRoom } from '../../common/tokens.js';
+import { AuditService } from '../audit/audit.service.js';
+import { enqueueRoomCommand } from './room-queue.js';
 
 interface SnapshotBody {
   projection: Projection;

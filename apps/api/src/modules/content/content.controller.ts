@@ -11,10 +11,10 @@ import {
 import { Prisma } from '@eduplay/db';
 import { Body, Controller, Delete, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
-import { type TeacherCtx, apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { loadRights } from '../../common/rights';
-import { AuditService } from '../audit/audit.service';
+import { type TeacherCtx, apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { loadRights } from '../../common/rights.js';
+import { AuditService } from '../audit/audit.service.js';
 
 @Controller('content-sets')
 export class ContentController {

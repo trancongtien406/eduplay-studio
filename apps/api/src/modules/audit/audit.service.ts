@@ -1,6 +1,6 @@
 import type { Prisma } from '@eduplay/db';
 import { Injectable } from '@nestjs/common';
-import { PrismaService } from '../../common/prisma.service';
+import { PrismaService } from '../../common/prisma.service.js';
 
 @Injectable()
 export class AuditService {

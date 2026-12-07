@@ -1,6 +1,6 @@
 'use client';
 
-import { getAsset, type AssetManifestEntry } from '../assets';
+import { getAsset, type AssetManifestEntry } from '@eduplay/game-templates';
 
 export function AssetSlot({
   templateId,

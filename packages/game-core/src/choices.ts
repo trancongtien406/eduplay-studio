@@ -1,5 +1,5 @@
-import { sceneChoices } from './scenes';
-import type { CoreState, SideState } from './state';
+import { sceneChoices } from './scenes.js';
+import type { CoreState, SideState } from './state.js';
 
 export function scoringOutcome(side: SideState): boolean {
   return side.roundOutcome === 'correct' || side.roundOutcome === 'partial' || side.roundOutcome === 'corrected';

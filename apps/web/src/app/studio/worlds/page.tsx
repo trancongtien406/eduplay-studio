@@ -62,7 +62,7 @@ export default function WorldsPage() {
           </select>
           <Button type="submit">Mở thế giới</Button>
         </form>
-        {error ? <p className="mt-3 text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="mt-3 text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

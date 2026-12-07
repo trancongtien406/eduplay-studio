@@ -16,7 +16,7 @@ import {
   reduce,
   type CoreState,
   type GameCommand,
-} from '../src';
+} from '../src/index.js';
 
 const OBJECTIVES: Objective[] = [
   { id: 'obj-dia', code: 'dia-ly', title: 'Địa lý Việt Nam', description: '' },

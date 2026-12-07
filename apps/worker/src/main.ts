@@ -1,10 +1,10 @@
 import { parseAiItems } from '@eduplay/contracts';
 import { type Prisma, createPrisma, saveSessionReport } from '@eduplay/db';
 import { Worker } from 'bullmq';
-import Redis from 'ioredis';
-import { generateQuestions } from './ai';
-import { proposalsFromFile } from './extract';
-import { loadSecrets } from './secrets';
+import { Redis } from 'ioredis';
+import { generateQuestions } from './ai.js';
+import { proposalsFromFile } from './extract.js';
+import { loadSecrets } from './secrets.js';
 
 async function main(): Promise<void> {
   await loadSecrets();

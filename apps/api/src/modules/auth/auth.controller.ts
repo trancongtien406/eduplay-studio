@@ -4,11 +4,11 @@ import { normalizeEnabledPacks } from '@eduplay/game-templates';
 import { Body, Controller, Get, Patch, Post, Req, Res } from '@nestjs/common';
 import bcrypt from 'bcryptjs';
 import type { Request, Response } from 'express';
-import { sha256 } from '../../common/crypto';
-import { apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { RedisService } from '../../common/redis.service';
-import { signTeacher } from '../../common/tokens';
+import { sha256 } from '../../common/crypto.js';
+import { apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { RedisService } from '../../common/redis.service.js';
+import { signTeacher } from '../../common/tokens.js';
 
 @Controller('auth')
 export class AuthController {

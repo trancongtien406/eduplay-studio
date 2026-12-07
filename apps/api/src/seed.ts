@@ -1,13 +1,13 @@
 import 'reflect-metadata';
 import type { LearningItem, Objective } from '@eduplay/contracts';
-import { Prisma, PrismaClient } from '@eduplay/db';
+import { createPrisma, Prisma, type PrismaClient } from '@eduplay/db';
 import bcrypt from 'bcryptjs';
 
 const EMAIL = 'giao.vien@eduplay.local';
 const PASSWORD = 'EduPlay123!';
 
 async function main(): Promise<void> {
-  const prisma = new PrismaClient();
+  const prisma = createPrisma();
   const existing = await prisma.user.findUnique({
     where: { email: EMAIL },
     include: { memberships: true },

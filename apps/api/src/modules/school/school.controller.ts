@@ -6,15 +6,15 @@ import { defaultConfig, getPlayableTemplate } from '@eduplay/game-templates';
 import { Body, Controller, Get, Param, Patch, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { z } from 'zod';
-import { encryptSecret, sha256 } from '../../common/crypto';
-import { apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { assertRights } from '../../common/rights';
-import { AuditService } from '../audit/audit.service';
+import { encryptSecret, sha256 } from '../../common/crypto.js';
+import { apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { assertRights } from '../../common/rights.js';
+import { AuditService } from '../audit/audit.service.js';
 
 const teacherSchema = z.object({
   name: z.string().min(2).max(80),
-  email: z.string().email(),
+  email: z.email(),
   password: z.string().min(8).max(200),
   role: z.enum(['TEACHER', 'COAUTHOR']),
 });
@@ -27,7 +27,7 @@ const studentSchema = z.object({
 const retentionSchema = z.object({ days: z.number().int().min(7).max(3650) });
 const shareSchema = z.object({
   contentSetId: z.string().min(1),
-  email: z.string().email(),
+  email: z.email(),
   canEdit: z.boolean().default(true),
   canPublish: z.boolean().default(false),
   canHost: z.boolean().default(false),

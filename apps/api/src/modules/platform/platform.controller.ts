@@ -3,9 +3,9 @@ import { listTemplates } from '@eduplay/game-templates';
 import { Body, Controller, Get, Param, Post, Req } from '@nestjs/common';
 import type { Request } from 'express';
 import { z } from 'zod';
-import { apiError, teacherFromRequest } from '../../common/http';
-import { PrismaService } from '../../common/prisma.service';
-import { AuditService } from '../audit/audit.service';
+import { apiError, teacherFromRequest } from '../../common/http.js';
+import { PrismaService } from '../../common/prisma.service.js';
+import { AuditService } from '../audit/audit.service.js';
 
 @Controller('platform')
 export class PlatformController {

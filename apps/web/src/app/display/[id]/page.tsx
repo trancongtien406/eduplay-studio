@@ -24,7 +24,7 @@ export default function DisplayPage({ params }: { params: Promise<{ id: string }
   }, [params]);
   if (!id) return null;
   return (
-    <Suspense fallback={<p className="bg-[var(--ink)] p-8 text-white">…</p>}>
+    <Suspense fallback={<p className="bg-(--ink) p-8 text-white">…</p>}>
       <Display id={id} />
     </Suspense>
   );

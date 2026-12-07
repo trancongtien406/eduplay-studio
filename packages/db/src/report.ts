@@ -1,4 +1,4 @@
-import { Prisma, PrismaClient } from '@prisma/client';
+import { Prisma, type PrismaClient } from './generated/prisma/client.js';
 import { buildReport, type CoreState } from '@eduplay/game-core';
 
 export async function saveSessionReport(prisma: PrismaClient, sessionId: string) {

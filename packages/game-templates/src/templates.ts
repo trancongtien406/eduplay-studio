@@ -33,8 +33,8 @@ import {
   startupAssets,
   towerAssets,
   type AssetManifestEntry,
-} from './assets';
-import { catalog, type CatalogEntry } from './catalog';
+} from './assets.js';
+import { catalog, type CatalogEntry } from './catalog.js';
 
 export interface TemplateManifest {
   id: string;

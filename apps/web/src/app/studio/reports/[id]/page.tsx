@@ -96,9 +96,9 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
                       <span>{row.title}</span>
                       <span>{row.sampleSize ? pct(row.mastery) : 'chưa đủ mẫu'}</span>
                     </div>
-                    <div className="h-2 rounded-full bg-[var(--paper)]">
+                    <div className="h-2 rounded-full bg-(--paper)">
                       <div
-                        className="h-2 rounded-full bg-[var(--teal)]"
+                        className="h-2 rounded-full bg-(--teal)"
                         style={{ width: `${(row.mastery ?? 0) * 100}%` }}
                       />
                     </div>
@@ -110,7 +110,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
                 {report.learning.commonlyWrong
                   .filter((row) => (row.incorrectRate ?? 0) > 0)
                   .map((row) => (
-                    <li key={row.itemId} className="rounded-2xl bg-[var(--paper)] p-3">
+                    <li key={row.itemId} className="rounded-2xl bg-(--paper) p-3">
                       <p>{row.prompt}</p>
                       <p>
                         Sai lần đầu {pct(row.incorrectRate)} · đáp án: {row.correctLabel}
@@ -119,7 +119,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
                   ))}
               </ul>
             </section>
-            <section className="rounded-3xl bg-[var(--ink)] p-5 text-[var(--paper)]">
+            <section className="rounded-3xl bg-(--ink) p-5 text-(--paper)">
               <AssetSlot
                 templateId={report.game.templateId}
                 assetKey={stageKey(report.game.templateId, 'background')}
@@ -191,7 +191,7 @@ export default function ReportPage({ params }: { params: Promise<{ id: string }>
 
 function Stat({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-2xl bg-[var(--paper)] p-3">
+    <div className="rounded-2xl bg-(--paper) p-3">
       <dt className="text-xs">{label}</dt>
       <dd className="text-2xl font-semibold">{value}</dd>
     </div>

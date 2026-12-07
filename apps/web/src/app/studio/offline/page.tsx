@@ -135,7 +135,7 @@ export default function OfflinePage() {
           </Button>
         </div>
         {attempts.length ? <p>{attempts.length} lượt đã chấm trên máy này.</p> : null}
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
       </main>
     </>
   );

@@ -2,6 +2,7 @@
   "name": "@eduplay/worker",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -10,14 +11,14 @@
   "dependencies": {
     "@eduplay/contracts": "workspace:*",
     "@eduplay/db": "workspace:*",
-    "bullmq": "5.41.2",
-    "ioredis": "5.6.0",
-    "jszip": "3.10.1",
-    "mammoth": "1.9.0",
-    "unpdf": "1.4.0"
+    "bullmq": "6.7.13",
+    "ioredis": "6.1.1",
+    "jszip": "3.10.2",
+    "mammoth": "1.13.1",
+    "unpdf": "3.0.0"
   },
   "devDependencies": {
-    "@types/node": "22.13.10",
-    "typescript": "5.7.3"
+    "@types/node": "26.6.11",
+    "typescript": "7.0.2"
   }
 }

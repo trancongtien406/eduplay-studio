@@ -1,4 +1,4 @@
-import { CARTOON_PACK, cartoonAvatarAssets } from './avatars';
+import { CARTOON_PACK, cartoonAvatarAssets } from './avatars.js';
 
 export const bossAssets: AssetManifestEntry[] = [
   asset('boss.background.lair', 'background', 'Hang động lớp học cách điệu, boss hư cấu ở cuối phòng.', 'Hang boss', 1920, 1080, '16:9', 'webp', 'rect', '#2a1c30', 'BOSS'),

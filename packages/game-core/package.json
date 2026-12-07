@@ -1,8 +1,15 @@
 {
   "name": "@eduplay/game-core",
   "version": "0.1.0",
+  "type": "module",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
   "scripts": {
     "build": "tsc -p tsconfig.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
@@ -12,7 +19,7 @@
     "@eduplay/contracts": "workspace:*"
   },
   "devDependencies": {
-    "typescript": "5.7.3",
-    "vitest": "2.1.9"
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
   }
 }

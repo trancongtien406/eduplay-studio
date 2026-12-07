@@ -15,7 +15,7 @@ export default function HomePage() {
         className="mx-auto grid max-w-6xl gap-8 px-4 pb-16 md:grid-cols-[1.2fr_0.8fr] md:px-8"
       >
         <section>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-[var(--vermilion)]">
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-(--vermilion)">
             Web · Giáo viên dẫn nhịp
           </p>
           <h1 className="serif mt-3 text-5xl leading-tight md:text-6xl">{m.tagline}</h1>
@@ -25,13 +25,13 @@ export default function HomePage() {
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link
-              className="rounded-full bg-[var(--ink)] px-5 py-3 text-[var(--paper)]"
+              className="rounded-full bg-(--ink) px-5 py-3 text-(--paper)"
               href="/signup"
             >
               {m.signup}
             </Link>
             <Link
-              className="rounded-full border border-[var(--line)] bg-white px-5 py-3"
+              className="rounded-full border border-(--line) bg-white px-5 py-3"
               href="/join"
             >
               {m.join}

@@ -1,7 +1,7 @@
 import type { ErrorCode, StaffRole } from '@eduplay/contracts';
 import { HttpException, HttpStatus } from '@nestjs/common';
 import type { Request } from 'express';
-import { type RoomToken, type TeacherToken, verifyToken } from './tokens';
+import { type RoomToken, type TeacherToken, verifyToken } from './tokens.js';
 
 const STATUS: Record<ErrorCode, number> = {
   AUTH_REQUIRED: HttpStatus.UNAUTHORIZED,

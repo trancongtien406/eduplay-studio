@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import type { AnswerSpec } from './domain';
+import type { AnswerSpec } from './domain.js';
 
 export const draftItemSchema = z.object({
   type: z.enum(['MULTIPLE_CHOICE', 'TRUE_FALSE', 'SHORT_ANSWER', 'ORDERING']),

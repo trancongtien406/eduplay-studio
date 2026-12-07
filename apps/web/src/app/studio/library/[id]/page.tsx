@@ -363,7 +363,7 @@ export default function EditorPage({ params }: { params: Promise<{ id: string }>
             <Button type="submit">Nhập</Button>
           </form>
         </section>
-        {error ? <p className="text-[var(--vermilion)]">{error}</p> : null}
+        {error ? <p className="text-(--vermilion)">{error}</p> : null}
         <div className="flex flex-wrap gap-3">
           <Button
             onClick={() =>
@@ -376,7 +376,7 @@ export default function EditorPage({ params }: { params: Promise<{ id: string }>
           </Button>
           {latest ? (
             <Link
-              className="inline-flex min-h-11 items-center rounded-full bg-[var(--teal)] px-4 text-white"
+              className="inline-flex min-h-11 items-center rounded-full bg-(--teal) px-4 text-white"
               href={`/studio/play/new?content=${data.id}`}
             >
               Mở phòng chơi
@@ -435,7 +435,7 @@ function DraftCard({
       <p className="text-sm">
         {draft.source === 'ai' ? 'AI' : 'Tệp'} · {draft.title} · {status}
       </p>
-      {draft.error ? <p className="text-sm text-[var(--vermilion)]">{draft.error}</p> : null}
+      {draft.error ? <p className="text-sm text-(--vermilion)">{draft.error}</p> : null}
       {draft.status === 'REVIEW'
         ? proposals.map((item, index) => (
             <div key={`${draft.id}-${index}`} className="mt-3 space-y-2">
