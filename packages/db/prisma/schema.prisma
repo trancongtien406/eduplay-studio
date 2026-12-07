@@ -1,0 +1,482 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Organization {
+  id          String       @id @default(cuid())
+  name        String
+  enabledAvatarPacks Json @default("[\"avatar-pack-cartoon\"]")
+  retentionDays Int        @default(365)
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  memberships Membership[]
+  contentSets ContentSet[]
+  games       GameDefinition[]
+  sessions    Session[]
+  auditLogs   AuditLog[]
+  classes     ClassGroup[]
+  assignments Assignment[]
+  worlds      World[]
+  tournaments Tournament[]
+}
+
+model User {
+  id           String       @id @default(cuid())
+  email        String       @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime     @default(now())
+  memberships  Membership[]
+  refreshTokens RefreshToken[]
+  grants       ContentGrant[]
+}
+
+model Membership {
+  id             String       @id @default(cuid())
+  organizationId String
+  userId         String
+  role           String
+  status         String       @default("ACTIVE")
+  organization   Organization @relation(fields: [organizationId], references: [id])
+  user           User         @relation(fields: [userId], references: [id])
+
+  @@unique([organizationId, userId])
+  @@index([userId])
+}
+
+model ContentSet {
+  id             String           @id @default(cuid())
+  organizationId String
+  ownerId        String
+  title          String
+  subject        String
+  level          String
+  language       String           @default("vi")
+  status         String           @default("DRAFT")
+  revision       Int              @default(1)
+  createdAt      DateTime         @default(now())
+  updatedAt      DateTime         @updatedAt
+  organization   Organization     @relation(fields: [organizationId], references: [id])
+  objectives     Objective[]
+  items          LearningItem[]
+  versions       ContentVersion[]
+  drafts         DraftBatch[]
+  grants         ContentGrant[]
+
+  @@index([organizationId, updatedAt])
+}
+
+model Objective {
+  id           String         @id @default(cuid())
+  contentSetId String
+  code         String
+  title        String
+  description  String         @default("")
+  contentSet   ContentSet     @relation(fields: [contentSetId], references: [id], onDelete: Cascade)
+  items        LearningItem[]
+
+  @@unique([contentSetId, code])
+  @@index([contentSetId])
+}
+
+model LearningItem {
+  id           String     @id @default(cuid())
+  contentSetId String
+  objectiveId  String?
+  type         String
+  prompt       String
+  options      Json?
+  answerSpec   Json
+  explanation  String     @default("")
+  difficulty   Int        @default(1)
+  timeLimitSec Int        @default(20)
+  position     Int        @default(0)
+  contentSet   ContentSet @relation(fields: [contentSetId], references: [id], onDelete: Cascade)
+  objective    Objective? @relation(fields: [objectiveId], references: [id])
+
+  @@index([contentSetId, position])
+}
+
+model ContentVersion {
+  id             String           @id @default(cuid())
+  contentSetId   String
+  version        Int
+  status         String           @default("PUBLISHED")
+  sourceRevision Int
+  snapshot       Json
+  publishedAt    DateTime         @default(now())
+  publishedBy    String
+  contentSet     ContentSet       @relation(fields: [contentSetId], references: [id])
+  games          GameDefinition[]
+
+  @@unique([contentSetId, version])
+}
+
+model GameDefinition {
+  id               String         @id @default(cuid())
+  organizationId   String
+  ownerId          String
+  title            String
+  templateId       String
+  templateVersion  String
+  contentVersionId String
+  config           Json
+  status           String         @default("DRAFT")
+  revision         Int            @default(1)
+  createdAt        DateTime       @default(now())
+  updatedAt        DateTime       @updatedAt
+  organization     Organization   @relation(fields: [organizationId], references: [id])
+  contentVersion   ContentVersion @relation(fields: [contentVersionId], references: [id])
+  versions         GameVersion[]
+
+  @@index([organizationId, updatedAt])
+}
+
+model GameVersion {
+  id               String         @id @default(cuid())
+  gameDefinitionId String
+  version          Int
+  templateId       String
+  templateVersion  String
+  rulesetVersion   String
+  contentVersionId String
+  config           Json
+  contentSnapshot  Json
+  publishedAt      DateTime       @default(now())
+  game             GameDefinition @relation(fields: [gameDefinitionId], references: [id])
+  sessions         Session[]
+
+  @@unique([gameDefinitionId, version])
+}
+
+model Session {
+  id               String        @id
+  organizationId   String
+  hostUserId       String
+  gameVersionId    String
+  joinCodeHash     String        @unique
+  joinCodeEnc      String
+  displayTokenHash String
+  displayTokenEnc  String
+  phase            String
+  roundPhase       String
+  revision         Int           @default(0)
+  mode             String
+  enabledAvatarPacks Json @default("[\"avatar-pack-cartoon\"]")
+  seed             String
+  worldId          String?
+  serverState      Json
+  world            World?    @relation(fields: [worldId], references: [id])
+  deadlineAt       DateTime?
+  startedAt        DateTime?
+  finishedAt       DateTime?
+  createdAt        DateTime      @default(now())
+  updatedAt        DateTime      @updatedAt
+  organization     Organization  @relation(fields: [organizationId], references: [id])
+  gameVersion      GameVersion   @relation(fields: [gameVersionId], references: [id])
+  participants     Participant[]
+  teams            Team[]
+  events           GameEvent[]
+  attempts         Attempt[]
+  receipts         CommandReceipt[]
+  report           Report?
+  outbox           Outbox[]
+
+  @@index([organizationId, phase])
+  @@index([hostUserId])
+  @@index([deadlineAt])
+}
+
+model Team {
+  id        String  @id @default(cuid())
+  sessionId String
+  key       String
+  name      String
+  color     String
+  assetKey  String
+  session   Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, key])
+}
+
+model Participant {
+  id        String   @id
+  sessionId String
+  alias     String
+  avatarId  String?
+  teamId    String?
+  sideId    String
+  tokenHash String
+  revoked   Boolean  @default(false)
+  studentCode String?
+  joinedAt  DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([sessionId])
+  @@index([tokenHash])
+}
+
+model DraftBatch {
+  id             String     @id @default(cuid())
+  organizationId String
+  contentSetId   String
+  source         String
+  status         String
+  title          String
+  note           String     @default("")
+  fileBytes      Bytes?
+  mime           String     @default("")
+  proposals      Json       @default("[]")
+  error          String     @default("")
+  createdAt      DateTime   @default(now())
+  contentSet     ContentSet @relation(fields: [contentSetId], references: [id], onDelete: Cascade)
+
+  @@index([contentSetId, createdAt])
+}
+
+model GameEvent {
+  id         String   @id @default(cuid())
+  sessionId  String
+  seq        Int
+  revision   Int
+  commandId  String
+  actorId    String
+  type       String
+  visibility String
+  subjectId  String?
+  payload    Json
+  createdAt  DateTime @default(now())
+  session    Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, seq])
+  @@index([sessionId, revision])
+}
+
+model CommandReceipt {
+  id         String  @id @default(cuid())
+  sessionId  String
+  actorId    String
+  commandId  String
+  revision   Int
+  session    Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([sessionId, actorId, commandId])
+}
+
+model Attempt {
+  id            String  @id @default(cuid())
+  sessionId     String
+  roundKey      String
+  participantId String
+  attemptNo     Int
+  itemId        String
+  objectiveId   String?
+  answer        Json
+  status        String
+  firstTry      Boolean
+  corrected     Boolean @default(false)
+  score         Float
+  source        String
+  session       Session @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@unique([roundKey, participantId, attemptNo])
+  @@index([sessionId])
+}
+
+model Report {
+  id        String   @id @default(cuid())
+  sessionId String   @unique
+  learning  Json
+  game      Json
+  createdAt DateTime @default(now())
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+}
+
+model Outbox {
+  id          String    @id @default(cuid())
+  sessionId   String
+  revision    Int
+  payload     Json
+  createdAt   DateTime  @default(now())
+  deliveredAt DateTime?
+  session     Session   @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+
+  @@index([deliveredAt])
+}
+
+model World {
+  id               String       @id @default(cuid())
+  organizationId   String
+  hostUserId       String
+  title            String
+  templateId       String
+  contentVersionId String
+  status           String       @default("OPEN")
+  state            Json         @default("{}")
+  snapshot         Json?
+  createdAt        DateTime     @default(now())
+  updatedAt        DateTime     @updatedAt
+  organization     Organization @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  sessions         Session[]
+
+  @@index([organizationId, updatedAt])
+}
+
+model Tournament {
+  id               String             @id @default(cuid())
+  organizationId   String
+  hostUserId       String
+  title            String
+  startsAt         DateTime
+  status           String             @default("SCHEDULED")
+  templateId       String
+  contentVersionId String
+  createdAt        DateTime           @default(now())
+  organization     Organization       @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  entries          TournamentEntry[]
+
+  @@index([organizationId, startsAt])
+}
+
+model TournamentEntry {
+  id           String      @id @default(cuid())
+  tournamentId String
+  classId      String
+  sessionId    String?
+  score        Float?
+  tournament   Tournament  @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  class        ClassGroup  @relation(fields: [classId], references: [id])
+
+  @@index([tournamentId])
+}
+
+model OfflineSync {
+  id             String   @id @default(cuid())
+  organizationId String
+  teacherId      String
+  title          String
+  payload        Json
+  createdAt      DateTime @default(now())
+
+  @@index([organizationId, createdAt])
+}
+
+model Incident {
+  id        String   @id @default(cuid())
+  title     String
+  detail    String
+  status    String   @default("OPEN")
+  createdBy String
+  createdAt DateTime @default(now())
+}
+
+model TemplateModeration {
+  templateId String   @id
+  hidden     Boolean  @default(false)
+  reason     String   @default("")
+  updatedBy  String
+  updatedAt  DateTime @updatedAt
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  familyId  String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([familyId])
+  @@index([userId])
+}
+
+model ContentGrant {
+  id           String     @id @default(cuid())
+  contentSetId String
+  userId       String
+  canEdit      Boolean    @default(true)
+  canPublish   Boolean    @default(false)
+  canHost      Boolean    @default(false)
+  contentSet   ContentSet @relation(fields: [contentSetId], references: [id], onDelete: Cascade)
+  user         User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([contentSetId, userId])
+}
+
+model ClassGroup {
+  id             String          @id @default(cuid())
+  organizationId String
+  name           String
+  createdAt      DateTime        @default(now())
+  organization   Organization    @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  students       RosterStudent[]
+  assignments    Assignment[]
+  entries        TournamentEntry[]
+
+  @@index([organizationId])
+}
+
+model RosterStudent {
+  id             String     @id @default(cuid())
+  organizationId String
+  classId        String
+  displayName    String
+  internalCode   String
+  class          ClassGroup @relation(fields: [classId], references: [id], onDelete: Cascade)
+
+  @@unique([organizationId, internalCode])
+  @@index([classId])
+}
+
+model Assignment {
+  id             String            @id @default(cuid())
+  organizationId String
+  classId        String
+  gameVersionId  String
+  createdBy      String
+  title          String
+  deadlineAt     DateTime?
+  tokenHash      String            @unique
+  tokenEnc       String
+  createdAt      DateTime          @default(now())
+  organization   Organization      @relation(fields: [organizationId], references: [id], onDelete: Cascade)
+  class          ClassGroup        @relation(fields: [classId], references: [id], onDelete: Cascade)
+  attempts       PracticeAttempt[]
+
+  @@index([organizationId, createdAt])
+  @@index([classId])
+}
+
+model PracticeAttempt {
+  id           String     @id @default(cuid())
+  assignmentId String
+  studentCode  String
+  displayName  String
+  answers      Json       @default("[]")
+  startedAt    DateTime   @default(now())
+  finishedAt   DateTime?
+  assignment   Assignment @relation(fields: [assignmentId], references: [id], onDelete: Cascade)
+
+  @@index([assignmentId, studentCode])
+}
+
+model AuditLog {
+  id             String       @id @default(cuid())
+  organizationId String
+  actorId        String
+  action         String
+  targetType     String
+  targetId       String
+  metadata       Json
+  createdAt      DateTime     @default(now())
+  organization   Organization @relation(fields: [organizationId], references: [id])
+
+  @@index([organizationId, createdAt])
+}

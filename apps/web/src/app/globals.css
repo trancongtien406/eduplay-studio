@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f3efe4;
+  --ink: #1c2430;
+  --vermilion: #d84a2f;
+  --teal: #0f6e62;
+  --gold: #e2a322;
+  --line: #e0d6c6;
+  --blue: #1f6f93;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  background: radial-gradient(circle at top left, rgba(216, 74, 47, 0.08), transparent 32%),
+    var(--paper);
+  color: var(--ink);
+  font-family: "Be Vietnam Pro", "Noto Sans", "Segoe UI", sans-serif;
+}
+h1,
+h2,
+.serif {
+  font-family: "Source Serif 4", "Noto Serif", Georgia, serif;
+}
+:focus-visible {
+  outline: 3px solid #8a5a00;
+  outline-offset: 2px;
+}
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: 0.5rem;
+  z-index: 50;
+  transform: translateY(-150%);
+  border-radius: 999px;
+  background: white;
+  color: var(--ink);
+  padding: 0.5rem 1rem;
+}
+.skip:focus {
+  transform: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

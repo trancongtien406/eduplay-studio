@@ -1,0 +1,23 @@
+{
+  "name": "@eduplay/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@eduplay/contracts": "workspace:*",
+    "@eduplay/db": "workspace:*",
+    "bullmq": "5.41.2",
+    "ioredis": "5.6.0",
+    "jszip": "3.10.1",
+    "mammoth": "1.9.0",
+    "unpdf": "1.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "22.13.10",
+    "typescript": "5.7.3"
+  }
+}

@@ -1,0 +1,14 @@
+node_modules
+dist
+.next
+.turbo
+coverage
+.prisma
+*.log
+.env
+.env.local
+.DS_Store
+apps/web/public/assets/index.json
+*.tsbuildinfo
+tmp
+.pnpm-store

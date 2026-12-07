@@ -1,0 +1,39 @@
+{
+  "name": "@eduplay/game-templates",
+  "version": "0.1.0",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./renderers": "./src/renderers/index.tsx"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit && tsc -p tsconfig.renderers.json --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@eduplay/contracts": "workspace:*",
+    "@eduplay/game-core": "workspace:*"
+  },
+  "peerDependencies": {
+    "phaser": "3.87.0",
+    "react": "^19",
+    "react-dom": "^19"
+  },
+  "peerDependenciesMeta": {
+    "phaser": { "optional": true },
+    "react": { "optional": true },
+    "react-dom": { "optional": true }
+  },
+  "devDependencies": {
+    "@types/react": "19.0.8",
+    "phaser": "3.87.0",
+    "react": "19.0.0",
+    "typescript": "5.7.3",
+    "vitest": "2.1.9"
+  }
+}

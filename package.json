@@ -1,0 +1,34 @@
+{
+  "name": "eduplay-studio",
+  "private": true,
+  "packageManager": "pnpm@10.33.4",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "lint": "biome check .",
+    "format": "biome format --write .",
+    "assets:index": "node scripts/write-asset-index.mjs",
+    "a11y": "node scripts/a11y.mjs",
+    "secrets:check": "node --experimental-strip-types scripts/secrets-check.mjs",
+    "security:authz": "node scripts/authz-check.mjs",
+    "security:audit": "pnpm audit --audit-level high",
+    "ops:backup": "bash scripts/pg-backup.sh",
+    "ops:restore": "bash scripts/pg-restore.sh",
+    "resilience": "node scripts/netem-room.mjs",
+    "ci": "pnpm test && pnpm secrets:check",
+    "db:generate": "pnpm --filter @eduplay/db generate",
+    "db:migrate": "pnpm --filter @eduplay/db exec prisma migrate deploy"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.10.1",
+    "@biomejs/biome": "1.9.4",
+    "playwright": "1.49.1",
+    "turbo": "2.5.4",
+    "typescript": "5.7.3"
+  }
+}

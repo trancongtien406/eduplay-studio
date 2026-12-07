@@ -1,0 +1,93 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: eduplay
+      POSTGRES_PASSWORD: eduplay
+      POSTGRES_DB: eduplay
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U eduplay"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      timeout: 5s
+      retries: 20
+
+  api:
+    image: eduplay-server:local
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.server
+    environment:
+      DATABASE_URL: "postgresql://eduplay:eduplay@postgres:5432/eduplay?connection_limit=40&pool_timeout=10"
+      REDIS_URL: redis://redis:6379
+      JWT_SECRET: dev-only-change-me-please-32b
+      JOIN_CODE_SECRET: dev-only-join-secret-change
+      SEED: "true"
+      PORT: "4000"
+      WEB_ORIGIN: http://localhost:8080
+      COOKIE_SECURE: "false"
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+    volumes:
+      - ./apps/api/docker-entrypoint.sh:/app/apps/api/docker-entrypoint.sh:ro
+    restart: on-failure
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:4000/v1/health').then((r)=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 25s
+
+  worker:
+    image: eduplay-server:local
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.server
+    command: ["node", "apps/worker/dist/main.js"]
+    environment:
+      DATABASE_URL: "postgresql://eduplay:eduplay@postgres:5432/eduplay?connection_limit=40&pool_timeout=10"
+      REDIS_URL: redis://redis:6379
+      AI_PROVIDER: ${AI_PROVIDER:-openai}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_BASE_URL: ${AI_BASE_URL:-}
+      AI_MODEL: ${AI_MODEL:-}
+    depends_on:
+      api:
+        condition: service_healthy
+
+  web:
+    build:
+      context: .
+      dockerfile: infra/Dockerfile.web
+    depends_on:
+      api:
+        condition: service_healthy
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./infra/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - web
+      - api
+
+volumes:
+  pgdata:

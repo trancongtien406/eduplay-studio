@@ -1,0 +1,5 @@
+type,prompt,options,answer,explanation,objective,difficulty,time_limit
+multiple_choice,Thủ đô của Việt Nam là đâu?,Hà Nội|Huế|Đà Nẵng|Cần Thơ,Hà Nội,Hà Nội là thủ đô,dia-ly,1,20
+true_false,Việt Nam giáp biển phía đông.,,true,Biển Đông ở phía đông,dia-ly,1,15
+short_answer,2 + 2 bằng mấy?,,4|bốn,Tổng là 4,toan,1,20
+ordering,Xếp từ Bắc vào Nam,Hà Nội|Huế|Đà Nẵng,A|B|C,Thứ tự địa lý,dia-ly,2,25
